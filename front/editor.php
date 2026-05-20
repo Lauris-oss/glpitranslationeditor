@@ -18,6 +18,8 @@ Html::header(
 );
 
 // Handle POST actions
+$editorUrl = Plugin::getWebDir('translationeditor') . '/front/editor.php';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['save_translations'])) {
         PluginTranslationeditorEditor::handleSave();
@@ -29,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'search' => $_POST['search'] ?? '',
             'page'   => $_POST['page'] ?? 1,
         ];
-        Html::redirect($_SERVER['PHP_SELF'] . '?' . http_build_query($params));
+        Html::redirect($editorUrl . '?' . http_build_query($params));
     }
 
     if (isset($_POST['scan_strings'])) {
@@ -39,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'locale' => $_POST['locale'] ?? '',
             'filter' => 'untranslated',
         ];
-        Html::redirect($_SERVER['PHP_SELF'] . '?' . http_build_query($params));
+        Html::redirect($editorUrl . '?' . http_build_query($params));
     }
 }
 
