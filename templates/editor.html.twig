@@ -215,7 +215,7 @@
                             </tr>
                         {% else %}
                             {% for i, entry in entries %}
-                                {% set hash = entry.msgid|md5 ~ (entry.msgctxt|default(''))|md5 %}
+                                {% set hash = current_page ~ '_' ~ i %}
                                 {% set row_num = (current_page - 1) * 50 + i + 1 %}
                                 {% set is_translated = entry.msgstr is not empty or entry.msgstr_plural is not empty %}
                                 {% set is_fuzzy = entry.fuzzy|default(false) %}
